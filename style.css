@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+h1 {
+  text-align: center;
+  color: #667eea;
+  margin-bottom: 30px;
+  font-size: 2.5em;
+}
+.form-section {
+  background: #f8f9ff;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+input,
+select {
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn-primary {
+  background: #667eea;
+  color: white;
+}
+.btn-primary:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+.btn-secondary {
+  background: #48bb78;
+  color: white;
+}
+.btn-secondary:hover {
+  background: #38a169;
+}
+.btn-danger {
+  background: #f56565;
+  color: white;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+.btn-danger:hover {
+  background: #e53e3e;
+}
+.controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.total-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.total-section h2 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+.total-amount {
+  font-size: 3em;
+  font-weight: bold;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.expense-list {
+  background: #f8f9ff;
+  padding: 20px;
+  border-radius: 15px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.expense-item {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+}
+.expense-item:hover {
+  transform: translateX(5px);
+}
+.expense-info {
+  flex: 1;
+}
+.expense-description {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 5px;
+}
+.expense-meta {
+  font-size: 0.85em;
+  color: #718096;
+}
+.expense-amount {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #667eea;
+  margin-right: 15px;
+}
+.chart-container {
+  background: #f8f9ff;
+  padding: 20px;
+  border-radius: 15px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+canvas {
+  max-height: 100%;
+}
+.category-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+  margin-left: 8px;
+}
+.category-food {
+  background: #fef5e7;
+  color: #d68910;
+}
+.category-transport {
+  background: #ebf5fb;
+  color: #2874a6;
+}
+.category-entertainment {
+  background: #fceef8;
+  color: #af7ac5;
+}
+.category-utilities {
+  background: #eafaf1;
+  color: #229954;
+}
+.category-other {
+  background: #f4f6f7;
+  color: #5d6d7e;
+}
+.empty-state {
+  text-align: center;
+  padding: 50px;
+  color: #a0aec0;
+}
+.file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.file-input-wrapper input[type="file"] {
+  position: absolute;
+  left: -9999px;
+}
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}

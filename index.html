@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>💰 Expense Tracker</h1>
+
+      <div class="form-section">
+        <form id="expenseForm">
+          <div class="form-grid">
+            <input
+              type="text"
+              id="description"
+              placeholder="Description"
+              required
+            />
+            <input
+              type="number"
+              id="amount"
+              placeholder="Amount"
+              required
+              min="0"
+            />
+            <select id="category" required>
+              <option value="">Category</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="date" id="date" required />
+          </div>
+          <button type="submit" class="btn-primary">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="controls">
+        <div class="filter-group">
+          <label>Filter:</label>
+          <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>From:</label>
+          <input type="date" id="startDate" />
+          <label>To:</label>
+          <input type="date" id="endDate" />
+        </div>
+        <button onclick="exportToJSON()" class="btn-secondary">
+          📥 Export
+        </button>
+        <div class="file-input-wrapper">
+          <button class="btn-secondary">📤 Import</button>
+          <input
+            type="file"
+            id="importFile"
+            accept=".json"
+            onchange="handleFileUpload(event)"
+          />
+        </div>
+      </div>
+
+      <div class="total-section">
+        <h2>Total Expenses</h2>
+        <div class="total-amount" id="totalAmount">₫0</div>
+      </div>
+
+      <div class="content-grid">
+        <div class="expense-list" id="expenseList">
+          <div class="empty-state">
+            No expenses yet. Add your first expense!
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
